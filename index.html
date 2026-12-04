@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STANDOFSASA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0913;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#151020;border-bottom:1px solid #392451}
+.logo{font-size:25px;font-weight:900;color:#b56aff}
+.balance{background:#291b3c;padding:12px 18px;border-radius:12px;color:#e3baff}
+nav{display:flex;gap:10px;justify-content:center;padding:18px;flex-wrap:wrap}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px 20px;font-weight:bold;background:#30203f;color:white}
+button:hover{background:#8145bc}
+.active,.mainbtn{background:linear-gradient(100deg,#853de0,#bd54ff)}
+main{max-width:1000px;margin:30px auto;padding:15px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(135deg,#25113c,#111020);border:1px solid #59347a;border-radius:22px}
+.hero h1{font-size:clamp(34px,7vw,65px);margin:10px;color:#d49aff}
+.hero p{color:#c3b4d4}
+h2{color:#d39bff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.card{background:#191424;border:1px solid #38264a;border-radius:16px;padding:20px;margin-bottom:15px}
+.card h3{margin-top:5px}
+.muted{color:#aa9ab9}
+.price{color:#d49aff;font-weight:bold}
+input{width:100%;padding:14px;background:#100d18;color:white;border:1px solid #62427a;border-radius:10px;margin:10px 0}
+.page{display:none}.page.show{display:block}
+footer{text-align:center;padding:30px;color:#796b88}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">⚔ STANDOFSASA</div>
+ <div class="balance">💎 <span id="coins">1000</span></div>
+</header>
+<nav>
+ <button class="active" onclick="show('home',this)">Главная</button>
+ <button onclick="show('battles',this)">Баттлы</button>
+ <button onclick="show('rating',this)">Рейтинг</button>
+ <button onclick="show('cases',this)">Кейсы</button>
+ <button onclick="show('profile',this)">Профиль</button>
+</nav>
+<main>
+<section id="home" class="page show">
+ <div class="hero">
+  <h1>STANDOFSASA</h1>
+  <h2>ТВОЁ ВРЕМЯ ПОБЕЖДАТЬ</h2>
+  <p>Создавай баттлы, открывай кейсы и становись легендой!</p>
+  <button class="mainbtn" onclick="show('battles')">⚔ ИГРАТЬ</button>
+ </div>
+ <h2>🔥 Популярное</h2>
+ <div class="grid">
+  <div class="card">⚔️<h3>Баттлы</h3><p class="muted">Сразись с соперниками</p></div>
+  <div class="card">🏆<h3>Рейтинг</h3><p class="muted">Займи первое место</p></div>
+  <div class="card">🎁<h3>Кейсы</h3><p class="muted">Попробуй получить награду</p></div>
+ </div>
+</section>
+
+<section id="battles" class="page">
+ <h2>⚔ БАТТЛЫ</h2>
+ <div class="card">
+  <h3>Создать баттл</h3>
+  <input id="bet" type="number" min="10" placeholder="Ставка (минимум 10)">
+  <button class="mainbtn" onclick="createBattle()">Создать ⚔</button>
+ </div>
+ <div id="battlelist" class="grid"></div>
+</section>
+
+<section id="rating" class="page">
+ <h2>🏆 ТОП ИГРОКОВ</h2>
+ <div class="card">🥇 SASA <span style="float:right">2500 очков</span></div>
+ <div class="card">🥈 Shadow <span style="float:right">1900 очков</span></div>
+ <div class="card">🥉 Demon <span style="float:right">1500 очков</span></div>
+ <div class="card">4. Player <span style="float:right">900 очков</span></div>
+</section>
+
+<section id="cases" class="page">
+ <h2>🎁 КЕЙСЫ</h2>
+ <div class="grid">
+  <div class="card"><h3>📦 Обычный кейс</h3><p>Стоимость: 100 💎</p><button onclick="openCase(100)">Открыть</button></div>
+  <div class="card"><h3>💜 Эпический кейс</h3><p>Стоимость: 300 💎</p><button onclick="openCase(300)">Открыть</button></div>
+  <div class="card"><h3>👑 Легендарный кейс</h3><p>Стоимость: 500 💎</p><button onclick="openCase(500)">Открыть</button></div>
+ </div>
+ <div id="reward"></div>
+</section>
+
+<section id="profile" class="page">
+ <h2>👤 МОЙ ПРОФИЛЬ</h2>
+ <div class="card">
+  <h1>😎 SASA</h1>
+  <p>Статус: <span style="color:#b56aff">Новичок</span></p>
+  <p>Баланс: 💎 <span id="profilecoins">1000</span></p>
+  <p>Победы: <span id="wins">0</span></p>
+  <p>Баттлы: <span id="total">0</span></p>
+ </div>
+</section>
+</main>
+<footer>STANDOFSASA © 2026 · DEMO VERSION</footer>
+
+<script>
+let coins=1000,wins=0,total=0;
+function update(){
+ document.getElementById('coins').textContent=coins;
+ document.getElementById('profilecoins').textContent=coins;
+ document.getElementById('wins').textContent=wins;
+ document.getElementById('total').textContent=total;
+}
+function show(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+}
+function createBattle(){
+ let bet=Number(document.getElementById('bet').value);
+ if(!Number.isInteger(bet)||bet<10)return alert('Минимальная ставка 10!');
+ if(bet>coins)return alert('Недостаточно монет!');
+ coins-=bet;total++;update();
+ let card=document.createElement('div');
+ card.className='card';
+ card.innerHTML=`<h3>⚔ SASA vs ???</h3><p>Ставка: 💎 ${bet}</p><p class="muted">Ожидает игрока</p><button>Войти в баттл</button>`;
+ card.querySelector('button').onclick=()=>alert('Это демонстрационный баттл!');
+ document.getElementById('battlelist').prepend(card);
+ document.getElementById('bet').value='';
+}
+function openCase(cost){
+ if(coins<cost)return alert('Недостаточно монет!');
+ coins-=cost;
+ let reward=Math.floor(Math.random()*(cost*2+1));
+ coins+=reward;
+ update();
+ document.getElementById('reward').innerHTML=`<div class="card"><h2>🎉 ТВОЯ НАГРАДА</h2><h1>💎 ${reward}</h1><p>Кейс открыт!</p></div>`;
+}
+update();
+</script>
+</body>
+</html>
